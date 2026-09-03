@@ -1,0 +1,171 @@
+{
+  "name": "HydrogelExperimentControls",
+  "id": 1788475200000,
+  "widgets": [
+    {
+      "id": 1788475200001,
+      "type": "DropdownInput",
+      "valid": true,
+      "slimValue": "",
+      "valueIsValid": false,
+      "settings": {
+        "name": "Start Sequence",
+        "topic": "start",
+        "note": "Select 1 once the chamber and reservoirs are ready",
+        "options": [
+          { "name": "Idle", "value": "0" },
+          { "name": "Start", "value": "1" }
+        ]
+      },
+      "invalidMsg": ""
+    },
+    {
+      "id": 1788475200002,
+      "type": "DropdownInput",
+      "valid": true,
+      "slimValue": "",
+      "valueIsValid": false,
+      "settings": {
+        "name": "Emergency Abort",
+        "topic": "abort",
+        "note": "Stops pumps motor valve and optical LEDs",
+        "options": [
+          { "name": "Idle", "value": "0" },
+          { "name": "Abort", "value": "1" }
+        ]
+      },
+      "invalidMsg": ""
+    },
+    {
+      "id": 1788475200003,
+      "type": "DropdownInput",
+      "valid": true,
+      "slimValue": "",
+      "valueIsValid": false,
+      "settings": {
+        "name": "Reset Experiment",
+        "topic": "reset",
+        "note": "Returns to the initial temperature check after an abort or completion",
+        "options": [
+          { "name": "Idle", "value": "0" },
+          { "name": "Reset", "value": "1" }
+        ]
+      },
+      "invalidMsg": ""
+    },
+    {
+      "id": 1788475200004,
+      "type": "DropdownInput",
+      "valid": true,
+      "slimValue": "",
+      "valueIsValid": false,
+      "settings": {
+        "name": "Mixing Uniform Verdict",
+        "topic": "mix_uniform_cmd",
+        "note": "Manual override when a vision processor is not connected",
+        "options": [
+          { "name": "Not Uniform", "value": "0" },
+          { "name": "Uniform", "value": "1" }
+        ]
+      },
+      "invalidMsg": ""
+    },
+    {
+      "id": 1788475200005,
+      "type": "NumericInput",
+      "valid": true,
+      "slimValue": "",
+      "valueIsValid": false,
+      "settings": {
+        "name": "Water Pump ON-time ms",
+        "topic": "water_ms",
+        "note": "Calibrate this ON-time against delivered water volume"
+      },
+      "invalidMsg": ""
+    },
+    {
+      "id": 1788475200006,
+      "type": "NumericInput",
+      "valid": true,
+      "slimValue": "",
+      "valueIsValid": false,
+      "settings": {
+        "name": "PBS Pump ON-time ms",
+        "topic": "pbs_ms",
+        "note": "Total motor ON-time delivered in slow pulses"
+      },
+      "invalidMsg": ""
+    },
+    {
+      "id": 1788475200007,
+      "type": "NumericInput",
+      "valid": true,
+      "slimValue": "",
+      "valueIsValid": false,
+      "settings": {
+        "name": "Mix Check Interval ms",
+        "topic": "mix_cycle_ms",
+        "note": "Minimum is 30000 ms with the default VGA camera setting"
+      },
+      "invalidMsg": ""
+    },
+    {
+      "id": 1788475200008,
+      "type": "NumericInput",
+      "valid": true,
+      "slimValue": "",
+      "valueIsValid": false,
+      "settings": {
+        "name": "Gel Turbidity Target percent",
+        "topic": "gel_target_pct",
+        "note": "Must be established by matched Earth calibration runs"
+      },
+      "invalidMsg": ""
+    },
+    {
+      "id": 1788475200009,
+      "type": "NumericInput",
+      "valid": true,
+      "slimValue": "",
+      "valueIsValid": false,
+      "settings": {
+        "name": "Maximum Gelation minutes",
+        "topic": "gel_max_min",
+        "note": "Sequence faults if the threshold is not reached by this time"
+      },
+      "invalidMsg": ""
+    },
+    {
+      "id": 1788475200010,
+      "type": "NumericInput",
+      "valid": true,
+      "slimValue": "",
+      "valueIsValid": false,
+      "settings": {
+        "name": "Swelling Capture minutes",
+        "topic": "capture_min",
+        "note": "Duration of post-PBS images and optical logging"
+      },
+      "invalidMsg": ""
+    },
+    {
+      "id": 1788475200011,
+      "type": "DropdownInput",
+      "valid": true,
+      "slimValue": "",
+      "valueIsValid": false,
+      "settings": {
+        "name": "Manual Picture",
+        "topic": "manual_picture",
+        "note": "Available while waiting for start or after completion",
+        "options": [
+          { "name": "Idle", "value": "0" },
+          { "name": "Take Picture", "value": "1" }
+        ]
+      },
+      "invalidMsg": ""
+    }
+  ],
+  "nameEditMode": false
+}
+

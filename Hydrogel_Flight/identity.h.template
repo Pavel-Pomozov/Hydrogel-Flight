@@ -1,0 +1,7 @@
+#pragma once
+
+// Copy this file to identity.h only if the MicroLab upload workflow asks for
+// it. Replace both placeholders with credentials assigned to your board.
+#define HARDWARE_ID YOUR_HARDWARE_ID
+#define UPLOAD_PASSWORD YOUR_UPLOAD_PASSWORD
+

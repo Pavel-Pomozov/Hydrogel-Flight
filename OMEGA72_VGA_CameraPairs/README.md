@@ -28,8 +28,8 @@ serial port. For Arduino IDE, open `OMEGA72_VGA_CameraPairs.ino` in this folder.
 
 The supplied ZIP also contains `identity.h` with private upload credentials.
 That file is not in GitHub; keep a local copy next to the sketch only if the
-IDE upload flow needs it. Git ignores files named `identity.h` throughout this
-repository.
+IDE upload flow needs it. The repository ignores new files named `identity.h`,
+and this sketch's credential file is kept local rather than committed.
 
 The source has not been verified on a physical MicroLab board. Check the
 camera acknowledgements, lighting, actual photo interval, and hardware wiring

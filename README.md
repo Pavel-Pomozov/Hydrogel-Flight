@@ -2,10 +2,8 @@
 
 This folder contains the complete experiment sketch, its configuration,
 dashboard controls, the supplied MicroLab library, and a host-side verification
-suite. It implements the five-phase process in the project flowchart:
-
-The separate OMEGA72 VGA camera-pairs firmware is maintained in its own
-[repository](https://github.com/Pavel-Pomozov/OMEGA72_VGA_CameraPairs).
+suite. It implements the five-phase process in the project flowchart and also
+contains the separate OMEGA72 VGA camera-pairs sketch in its own folder.
 
 1. initialize the board, camera, SD-backed telemetry path, and temperature check;
 2. inject water, vibrate, photograph, and repeat until mixing is reported uniform;
@@ -56,6 +54,25 @@ make upload PORT=/dev/cu.YOUR_MICROLAB_PORT
 The scripts automatically use Arduino CLI from Arduino IDE and target the
 installed `ISS300:rp2040:microlab_rp2350` board definition.
 
+## OMEGA72 VGA camera-pairs sketch
+
+The code from `OMEGA72_VGA_CameraPairs.zip` is in
+`OMEGA72_VGA_CameraPairs/`. Its `.ino` file and safe `identity.h` placeholder
+are together so Arduino IDE can show both tabs. The placeholder contains no
+private credentials; the local-only `identity.local.h` is ignored by Git.
+
+Compile this sketch instead of the Hydrogel sketch with:
+
+```bash
+cd ~/Hydrogel-Flight
+SKETCH_DIR=OMEGA72_VGA_CameraPairs ./scripts/compile.sh
+```
+
+To upload it when a MicroLab board is connected, run
+`SKETCH_DIR=OMEGA72_VGA_CameraPairs ./scripts/upload.sh`.
+The downloadable two-tab ZIP is available from this repository's
+[Releases page](https://github.com/Pavel-Pomozov/Hydrogel-Flight/releases).
+
 ## Project contents
 
 ```text
@@ -66,6 +83,10 @@ Hydrogel-Flight/
 │   ├── HydrogelExperiment.json
 │   ├── dashboard_topics.md
 │   └── identity.h.template
+├── OMEGA72_VGA_CameraPairs/
+│   ├── OMEGA72_VGA_CameraPairs.ino
+│   ├── identity.h
+│   └── README.md
 ├── libraries/
 │   └── MicroLab/                 supplied MicroLab Arduino library
 ├── scripts/
@@ -236,15 +257,16 @@ USB-to-UART adapter; the USB upload port is not necessarily the debug port.
 
 This local folder is connected to
 `https://github.com/Pavel-Pomozov/Hydrogel-Flight.git` on the `main` branch.
-After editing a sketch, review the changes and push only the source and
-documentation files you intend to share. Do not stage `identity.h`.
+After editing a sketch, review the changes and stage the specific files you
+intend to share. Never stage `identity.local.h` or any credential-bearing
+`identity.h`.
 
 ```bash
 cd ~/Hydrogel-Flight
 git status
 git diff
-git add Hydrogel_Flight/Hydrogel_Flight.ino
-git commit -m "Update hydrogel firmware"
+git add OMEGA72_VGA_CameraPairs/OMEGA72_VGA_CameraPairs.ino OMEGA72_VGA_CameraPairs/README.md
+git commit -m "Update OMEGA72 camera-pairs firmware"
 git push
 ```
 

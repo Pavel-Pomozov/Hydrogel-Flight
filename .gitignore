@@ -1,4 +1,6 @@
 **/.DS_Store
 **/identity.h
+!/OMEGA72_VGA_CameraPairs/identity.h
+**/identity.local.h
 build/
 tests/build/

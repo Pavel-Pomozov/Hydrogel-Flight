@@ -3,7 +3,14 @@
 set -euo pipefail
 
 repo_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-sketch_dir="$repo_dir/Hydrogel_Flight"
+sketch_dir="${SKETCH_DIR:-$repo_dir/Hydrogel_Flight}"
+if [[ "$sketch_dir" != /* ]]; then
+  sketch_dir="$repo_dir/$sketch_dir"
+fi
+if [[ ! -d "$sketch_dir" ]]; then
+  echo "Sketch directory does not exist: $sketch_dir" >&2
+  exit 1
+fi
 build_dir="$repo_dir/build"
 fqbn="${FQBN:-ISS300:rp2040:microlab_rp2350}"
 

@@ -53,6 +53,33 @@ make upload PORT=/dev/cu.YOUR_MICROLAB_PORT
 The scripts automatically use Arduino CLI from Arduino IDE and target the
 installed `ISS300:rp2040:microlab_rp2350` board definition.
 
+## OMEGA72 VGA camera-pairs sketch
+
+The separate `OMEGA72_VGA_CameraPairs/` folder holds the camera-pairs sketch
+from the supplied ZIP. It uses the MicroLab library already included here and
+does not replace the Hydrogel experiment sketch. It requests a red-LED photo
+and then a camera-flash photo. At VGA resolution (setting `8`), the camera API
+requires at least 25 seconds between photos, so a pair takes roughly 50 seconds
+or longer.
+
+Compile or upload this sketch from Terminal by selecting its folder with
+`SKETCH_DIR`:
+
+```bash
+cd ~/Hydrogel-Flight
+SKETCH_DIR=OMEGA72_VGA_CameraPairs ./scripts/compile.sh
+SKETCH_DIR=OMEGA72_VGA_CameraPairs ./scripts/upload.sh /dev/cu.YOUR_MICROLAB_PORT
+```
+
+For Arduino IDE, open
+`OMEGA72_VGA_CameraPairs/OMEGA72_VGA_CameraPairs.ino`. The ZIP's `identity.h`
+contains private upload credentials; it is kept locally and ignored by Git.
+If the IDE upload flow requires that file, keep the supplied `identity.h` next
+to the sketch on your Mac. Never force-add it to GitHub. The source has not
+been checked on a physical MicroLab board, so confirm the camera lighting,
+photo sequence, and board behavior on the actual simulator before relying on
+it.
+
 ## Project contents
 
 ```text
@@ -63,6 +90,9 @@ Hydrogel-Flight/
 │   ├── HydrogelExperiment.json
 │   ├── dashboard_topics.md
 │   └── identity.h.template
+├── OMEGA72_VGA_CameraPairs/
+│   ├── OMEGA72_VGA_CameraPairs.ino
+│   └── README.md
 ├── libraries/
 │   └── MicroLab/                 supplied MicroLab Arduino library
 ├── scripts/
@@ -231,22 +261,18 @@ USB-to-UART adapter; the USB upload port is not necessarily the debug port.
 
 ## Git and GitHub workflow
 
-The folder is initialized as its own Git repository. To save local edits:
+This local folder is connected to
+`https://github.com/Pavel-Pomozov/Hydrogel-Flight.git` on the `main` branch.
+After editing a sketch, review the changes and push only the source and
+documentation files you intend to share. Do not stage `identity.h`.
 
 ```bash
 cd ~/Hydrogel-Flight
 git status
 git diff
-git add .
-git commit -m "Describe the hydrogel change"
-```
-
-No GitHub remote is invented or created automatically. After you create an
-empty GitHub repository, connect it with the exact URL GitHub gives you:
-
-```bash
-git remote add origin https://github.com/YOUR_USERNAME/YOUR_REPOSITORY.git
-git push -u origin main
+git add OMEGA72_VGA_CameraPairs/OMEGA72_VGA_CameraPairs.ino OMEGA72_VGA_CameraPairs/README.md .gitignore scripts/common.sh scripts/compile.sh scripts/upload.sh README.md
+git commit -m "Add OMEGA72 camera-pairs sketch"
+git push
 ```
 
 ## Required bench calibration

@@ -4,7 +4,7 @@ set -euo pipefail
 source "$(cd "$(dirname "$0")" && pwd)/common.sh"
 
 mkdir -p "$build_dir"
-echo "Compiling $(basename "$sketch_dir") for $fqbn"
+echo "Compiling Hydrogel_Flight for $fqbn"
 "$arduino_cli" compile \
   --fqbn "$fqbn" \
   --libraries "$repo_dir/libraries" \
